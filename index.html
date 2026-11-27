@@ -78,7 +78,7 @@
       <div class="container narrow">
         <h2>About</h2>
         <p>I am a Computer Science and Engineering student at American International University-Bangladesh (AIUB). I started in May 2022 and expect to finish in November 2026.</p>
-        <p>I am interested in machine learning, deep learning and computer vision, especially how AI can help with medical imaging. My goal is to do research and continue with graduate study abroad, especially in Europe.</p>
+        <p>I am interested in machine learning, deep learning and computer vision, especially how AI can help with medical imaging. I also work on Bangla language data, such as fake news detection. I care about testing models fairly, so that the results hold up on new data. My goal is to do research and continue with graduate study abroad, especially in Europe.</p>
       </div>
     </section>
 
@@ -86,20 +86,75 @@
     <section id="research" class="section alt">
       <div class="container">
         <h2>Research</h2>
-        <p class="section-sub">Current work. Neither paper is published yet.</p>
-        <div class="grid">
-          <article class="card">
-            <span class="badge">In progress</span>
-            <h3>Ensemble Learning for Maternal Health Risk Prediction</h3>
-            <p>Using ensemble learning methods to predict the risk level of maternal health from clinical data.</p>
-            <div class="tags"><span>Machine Learning</span><span>Ensemble Learning</span><span>Healthcare</span></div>
+        <p class="section-sub">My thesis and the papers I am working on. None of the papers is published yet. Each card shows where the work stands.</p>
+        <div class="research-list">
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-done">Completed · Presented at AIUB Thesis Day</span>
+              <span class="kind">BSc Thesis · 2026</span>
+            </div>
+            <h3>A Reliability-Aware Hybrid Ensemble Framework for Maternal Health Risk Prediction</h3>
+            <p class="subtitle">The impact of class-imbalance correction on calibration and generalizability</p>
+            <p class="authors">Muiz Bakhtear Ahmad Samin, S.M Julfiker Jahan, <strong>Md Jahidul Islam</strong>, Lamia Nur · Department of Computer Science, AIUB</p>
+            <ul class="facts">
+              <li><strong>92.70%</strong> accuracy (Random Forest + ADASYN)</li>
+              <li><strong>0.9816</strong> ROC-AUC (Hybrid Stacking)</li>
+              <li><strong>0.0408</strong> Brier score</li>
+            </ul>
+            <details>
+              <summary>Read abstract</summary>
+              <p>Maternal health risk models are usually judged on accuracy alone. We built a reliability-aware framework on 1,985 records labelled low, mid or high risk. We compared no resampling, SMOTE, ADASYN and SMOTE-Tomek with a Random Forest, and we built a Hybrid Stacking Ensemble of five base learners with a logistic regression meta-learner. The test set (20%) was never resampled. The ADASYN-balanced, Optuna-tuned Random Forest reached 92.70% accuracy and a Brier score of 0.0408, while Hybrid Stacking gave the highest ROC-AUC (0.9816). SHAP was used to explain which features matter most. The work is an academic prototype on a single dataset and is not meant for direct clinical use.</p>
+            </details>
+            <div class="tags"><span>Machine Learning</span><span>Ensemble Learning</span><span>Class Imbalance</span><span>Calibration</span><span>Healthcare</span></div>
           </article>
-          <article class="card">
-            <span class="badge">In progress</span>
-            <h3>Soft Voting Ensemble for Pneumonia Classification</h3>
-            <p>A soft voting ensemble of deep learning models to classify chest X-rays into three classes.</p>
-            <div class="tags"><span>Deep Learning</span><span>Computer Vision</span><span>Medical Imaging</span></div>
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-draft">First draft complete · choosing a venue</span>
+              <span class="kind">Paper · Data Mining</span>
+            </div>
+            <h3>Yesterday's Detector, Today's Rumours: Measuring and Repairing Temporal Drift in Bangla Fake News Detection</h3>
+            <p class="summary">Fake news detectors trained on older Bangla news lose a lot of accuracy on news from 2021 to 2026. I measure this drop for seven models and propose CGAST, a low-cost way to update a detector with few new labels.</p>
+            <ul class="facts">
+              <li>Macro-F1 falls from <strong>0.945</strong> to <strong>0.684</strong> on new news</li>
+              <li>CGAST brings it back to <strong>0.875</strong> with 5% new labels</li>
+            </ul>
+            <details>
+              <summary>Read abstract</summary>
+              <p>Bangla fake news detectors are evaluated almost only on random splits, which hides how they perform on news published after training. We train seven detectors, from Naive Bayes to BanglaBERT, on pre-2021 news and test them on 2021–23, 2024, 2025–26 and a crisis set from the 2024 political transition, after masking outlets and dates and removing duplicates with conflicting labels. Every detector degrades: logistic regression falls from 0.945 to 0.684 Macro-F1, and BanglaBERT, the best model on old data, loses as much (−0.264). Its ranking quality (AUC) also falls, and its results become unstable across seeds. To repair detectors cheaply, we propose CGAST, which combines uncertainty-based queries, confident pseudo-labels and replay of old data scaled to the number of new labels. With labels for 5% of a new period, CGAST raises 2025–26 Macro-F1 from 0.676 to 0.875, closing 72–83% of the gap to full relabelling, and beats active learning in all settings with a linear backbone; with BanglaBERT the two are tied. Old data helps only while new labels are scarce. Drift analysis traces errors to new actors, outdated topic associations and a fact-check writing style. Masking this style shows that about a third of the drop is a style effect and the rest genuine drift.</p>
+            </details>
+            <div class="tags"><span>NLP</span><span>Bangla</span><span>Fake News</span><span>Temporal Drift</span><span>Active Learning</span><span>BanglaBERT</span></div>
           </article>
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-draft">Manuscript in final checks · not submitted</span>
+              <span class="kind">Paper · Medical Imaging</span>
+            </div>
+            <h3>A Soft-Voting CNN Ensemble for Three-Class Pediatric Pneumonia Classification from Chest X-Rays with Patient-Level Evaluation</h3>
+            <p class="summary">Classifies child chest X-rays as normal, bacterial or viral pneumonia with four CNNs. The focus is a fair test: patient-level split, three seeds, no choices made on the test set, and checks for shortcut learning.</p>
+            <ul class="facts">
+              <li><strong>85.20 ± 1.44%</strong> accuracy over 3 seeds</li>
+              <li><strong>0.959</strong> macro AUC</li>
+            </ul>
+            <details>
+              <summary>Read abstract</summary>
+              <p>A chest radiograph is usually the first image a clinician requests when a young child has suspected pneumonia. Bacterial and viral pneumonia can appear similar on the film, but they require different treatment. This paper investigates a soft-voting ensemble of four ImageNet-pretrained CNNs (VGG16, ResNet50, DenseNet121 and Xception) for classifying the public pediatric chest X-ray collection of Kermany et al. into three classes. Previous studies on this dataset have mostly reported a single run, and several selected their models by looking at the test set. We built the evaluation so that this is not possible: the training pool is split by patient, exact duplicates are filtered out, each checkpoint and design choice is based on validation data, and three random seeds are used for each model. On the 624 official test images from 428 patients, the ensemble achieves 85.20 ± 1.44% accuracy and a macro one-vs-rest AUC of 0.959 ± 0.002. Its gain over the members is significant in 4 of 12 comparisons after Bonferroni correction, and never against the strongest member, DenseNet121. When the outer 10% of each image is masked out, accuracy drops by 24.4 points, and ensemble Grad-CAM places 29% of its activation in that frame. A validation-selected search over 126 configurations with EfficientNetV2-S, ConvNeXt-Tiny and flip test-time augmentation does not surpass the four-model ensemble.</p>
+            </details>
+            <div class="tags"><span>Deep Learning</span><span>Computer Vision</span><span>Medical Imaging</span><span>Ensemble Learning</span><span>Grad-CAM</span></div>
+          </article>
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-early">Early stage · literature review</span>
+              <span class="kind">Idea · Computer Vision</span>
+            </div>
+            <h3>Balanced but Leaky? Checking Data Leakage in Plant Disease Image Datasets</h3>
+            <p class="summary">Started from my Python course project on the Kaggle New Plant Diseases dataset. I reviewed 30 papers from 2021 to 2026. The plan is to check whether augmented copies of the same leaf (rotated or flipped) appear in both the training and validation sets, which can make results look better than they are.</p>
+            <div class="tags"><span>Computer Vision</span><span>Agriculture</span><span>Data Leakage</span><span>Dataset Audit</span></div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -110,9 +165,14 @@
         <h2>Projects</h2>
         <div class="grid">
           <article class="card">
-            <h3>BoleRakho</h3>
-            <p>An Android app for tracking money in Bangla. I planned the features and tested the app. I built it with help from AI coding tools.</p>
-            <div class="tags"><span>Android</span><span>Bangla</span><span>Planning &amp; Testing</span></div>
+            <h3>BoleRakho (বলে রাখো)</h3>
+            <p>An offline Android app for tracking money in Bangla. You type one line the way you would say it, like "রিক্সা ভাড়া ৫০ টাকা", and the app saves the amount and category. It also has monthly reports, spending limits and loan tracking. I planned the features and tested the app. I built it with help from AI coding tools.</p>
+            <div class="tags"><span>Android</span><span>Kotlin</span><span>Bangla</span><span>Offline</span></div>
+          </article>
+          <article class="card">
+            <h3>আসল না ভুয়া? (Real or Fake?)</h3>
+            <p>An offline Android game where friends guess whether a Bangla news headline is real or fake, to practise spotting rumours. It also has a small on-device checker trained on Bangla fake news data. It grew out of my fake news research. Built with help from AI coding tools.</p>
+            <div class="tags"><span>Android</span><span>Kotlin</span><span>Bangla NLP</span><span>Offline</span></div>
           </article>
           <article class="card">
             <h3>chest-xray-classification</h3>
@@ -145,6 +205,12 @@
         <div class="skill-group">
           <h3>Data &amp; Tools</h3>
           <ul class="chips"><li>NumPy</li><li>Pandas</li><li>Git</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Certificates</h3>
+          <ul class="chips">
+            <li><a href="https://www.kaggle.com/learn/certification/jahidulbro/intro-to-machine-learning" target="_blank" rel="noopener">Kaggle: Intro to Machine Learning ↗</a></li>
+          </ul>
         </div>
       </div>
     </section>

@@ -10,6 +10,8 @@
   --accent-soft: #e8efff;
   --badge-bg: #fff4dc;
   --badge-text: #8a5a00;
+  --done-bg: #dcfce7;
+  --done-text: #166534;
   --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.06);
   color-scheme: light;
 }
@@ -27,6 +29,8 @@
     --accent-soft: #1a2740;
     --badge-bg: #3a2e12;
     --badge-text: #f5c96a;
+    --done-bg: #123524;
+    --done-text: #6ee7a0;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
     color-scheme: dark;
   }
@@ -44,6 +48,8 @@
   --accent-soft: #1a2740;
   --badge-bg: #3a2e12;
   --badge-text: #f5c96a;
+  --done-bg: #123524;
+  --done-text: #6ee7a0;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
 }
@@ -176,6 +182,27 @@ p { margin: 0 0 1em; }
   border: 1px solid var(--border); border-radius: 6px;
   padding: 2px 8px;
 }
+
+/* Research list */
+.research-list { display: grid; gap: 20px; }
+.status-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; }
+.status-row .badge { margin-bottom: 0; }
+.kind { font-size: 0.82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.badge-done { background: var(--done-bg); color: var(--done-text); }
+.badge-early { background: var(--accent-soft); color: var(--accent); }
+.subtitle { font-style: italic; margin-top: -4px; }
+.authors { font-size: 0.92rem; }
+.authors strong { color: var(--text); }
+.card.research p.summary { color: var(--text); }
+.facts { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.facts li { font-size: 0.88rem; color: var(--muted); background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; }
+.facts strong { color: var(--text); }
+details { margin: 0 0 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: 0.95rem; list-style-position: outside; }
+summary:hover { color: var(--accent-hover); }
+details p { margin-top: 10px; font-size: 0.95rem; }
+.chips li a { color: inherit; }
+.chips li a:hover { color: var(--accent); }
 
 /* Skills */
 .skill-group { margin-top: 24px; }
