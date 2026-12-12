@@ -47,7 +47,7 @@
       <div class="container">
         <p class="eyebrow">CSE Student · AIUB</p>
         <h1>Md Jahidul Islam <span class="muted">(Ifaz)</span></h1>
-        <p class="lead">I study computer science and work on machine learning for medical images.</p>
+        <p class="lead">I study computer science and use machine learning on medical images, Bangla news and satellite data.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="mailto:mdjahidulislamifaz2022@gmail.com">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -78,7 +78,7 @@
       <div class="container narrow">
         <h2>About</h2>
         <p>I am a Computer Science and Engineering student at American International University-Bangladesh (AIUB). I started in May 2022 and expect to finish in December 2026.</p>
-        <p>I am interested in machine learning, deep learning and computer vision, especially how AI can help with medical imaging. I also work on Bangla language data, such as fake news detection. I care about testing models fairly, so that the results hold up on new data. My goal is to do research and continue with graduate study abroad, especially in Europe.</p>
+        <p>I am interested in machine learning, deep learning and computer vision, especially how AI can help with medical imaging. I also work on problems from Bangladesh, such as Bangla fake news, Dhaka traffic and forest loss in Madhupur. I care about testing models fairly, so that the results hold up on new data. My goal is to do research and continue with graduate study abroad, especially in Europe.</p>
       </div>
     </section>
 
@@ -86,7 +86,7 @@
     <section id="research" class="section alt">
       <div class="container">
         <h2>Research</h2>
-        <p class="section-sub">My thesis and the papers I am working on. None of the papers is published yet. Each card shows where the work stands.</p>
+        <p class="section-sub">My thesis and the papers I am working on. One conference abstract is accepted. None of the papers is published yet. Each card shows where the work stands.</p>
         <div class="research-list">
 
           <article class="card research">
@@ -107,6 +107,51 @@
               <p>Maternal health risk models are usually judged on accuracy alone. We built a reliability-aware framework on 1,985 records labelled low, mid or high risk. We compared no resampling, SMOTE, ADASYN and SMOTE-Tomek with a Random Forest, and we built a Hybrid Stacking Ensemble of five base learners with a logistic regression meta-learner. The test set (20%) was never resampled. The ADASYN-balanced, Optuna-tuned Random Forest reached 92.70% accuracy and a Brier score of 0.0408, while Hybrid Stacking gave the highest ROC-AUC (0.9816). SHAP was used to explain which features matter most. The work is an academic prototype on a single dataset and is not meant for direct clinical use.</p>
             </details>
             <div class="tags"><span>Machine Learning</span><span>Ensemble Learning</span><span>Class Imbalance</span><span>Calibration</span><span>Healthcare</span></div>
+          </article>
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-done">Abstract accepted · IEOM Bangladesh 2026</span>
+              <span class="kind">Conference · Computer Vision</span>
+            </div>
+            <h3>Computer Vision-Based Decision Support for Urban Traffic Operations: A Lightweight Detection Approach for Dhaka's Roads</h3>
+            <p class="authors">Lead author: Md. Rashed Islam · <strong>Md Jahidul Islam</strong> is a co-author</p>
+            <p class="summary">Compares small YOLO models that find cars, rickshaws, buses, CNGs and people in Dhaka traffic images, by day and by night. The detections are used to count vehicles and estimate how busy the road is. The full paper is written and being prepared for submission.</p>
+            <ul class="facts">
+              <li><strong>22,878</strong> road images, 9 classes</li>
+              <li><strong>0.741</strong> mAP@0.5 (YOLOv8n, best of 3 models)</li>
+              <li>Rare classes such as bicycles are still weak</li>
+            </ul>
+            <div class="tags"><span>Object Detection</span><span>YOLO</span><span>Traffic</span><span>Dhaka</span></div>
+          </article>
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-draft">Abstract submitted · ICALS 2027 · decision pending</span>
+              <span class="kind">Conference · Remote Sensing</span>
+            </div>
+            <h3>Satellite Mapping of Sal Forest Loss to Pineapple and Banana Farming in Madhupur, Tangail</h3>
+            <p class="summary">Earlier maps only showed forest or no forest. I use free satellite images and a Random Forest in Google Earth Engine to map which crops are replacing the Sal forest in and around Madhupur National Park.</p>
+            <ul class="facts">
+              <li><strong>0.84</strong> overall accuracy (pineapple and banana merged)</li>
+              <li>About <strong>12%</strong> less Sal forest from 2020 to 2025 (model estimate)</li>
+              <li>Labels come from image interpretation, not field visits</li>
+            </ul>
+            <div class="tags"><span>Sentinel-2</span><span>Google Earth Engine</span><span>Random Forest</span><span>Environment</span></div>
+          </article>
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-draft">Abstract ready · not submitted yet</span>
+              <span class="kind">Abstract · Computer Vision</span>
+            </div>
+            <h3>Random Image Splits Overstate Deep Learning Performance for Carp Disease Detection in a Bangladeshi Farm Dataset</h3>
+            <p class="summary">When photos of the same fish are in both the training and test sets, a model can look much better than it is. I measured this on a public dataset of 2,137 carp photos by comparing random splits with splits that keep each fish on one side.</p>
+            <ul class="facts">
+              <li>EfficientNet-B0 macro F1: <strong>0.996</strong> falls to <strong>0.783</strong></li>
+              <li>DINOv2 macro F1: <strong>0.987</strong> falls to <strong>0.820</strong></li>
+            </ul>
+            <div class="tags"><span>Data Leakage</span><span>Aquaculture</span><span>EfficientNet</span><span>DINOv2</span></div>
           </article>
 
           <article class="card research">
@@ -132,17 +177,32 @@
               <span class="badge badge-draft">Manuscript in final checks · not submitted</span>
               <span class="kind">Paper · Medical Imaging</span>
             </div>
-            <h3>A Soft-Voting CNN Ensemble for Three-Class Pediatric Pneumonia Classification from Chest X-Rays with Patient-Level Evaluation</h3>
-            <p class="summary">Classifies child chest X-rays as normal, bacterial or viral pneumonia with four CNNs. The focus is a fair test: patient-level split, three seeds, no choices made on the test set, and checks for shortcut learning.</p>
+            <h3>Soft Voting Ensemble for Three-Class Pneumonia Classification from Chest X-Rays</h3>
+            <p class="summary">Classifies child chest X-rays as normal, bacterial or viral pneumonia with four CNNs. The focus is a fair test: training and test images are kept apart, each model is trained three times, and no choices are made on the test set. The paper also checks if the models look at the lungs or at the image border.</p>
             <ul class="facts">
-              <li><strong>85.20 ± 1.44%</strong> accuracy over 3 seeds</li>
-              <li><strong>0.959</strong> macro AUC</li>
+              <li>About <strong>85%</strong> accuracy, average of 3 runs</li>
             </ul>
-            <details>
-              <summary>Read abstract</summary>
-              <p>A chest radiograph is usually the first image a clinician requests when a young child has suspected pneumonia. Bacterial and viral pneumonia can appear similar on the film, but they require different treatment. This paper investigates a soft-voting ensemble of four ImageNet-pretrained CNNs (VGG16, ResNet50, DenseNet121 and Xception) for classifying the public pediatric chest X-ray collection of Kermany et al. into three classes. Previous studies on this dataset have mostly reported a single run, and several selected their models by looking at the test set. We built the evaluation so that this is not possible: the training pool is split by patient, exact duplicates are filtered out, each checkpoint and design choice is based on validation data, and three random seeds are used for each model. On the 624 official test images from 428 patients, the ensemble achieves 85.20 ± 1.44% accuracy and a macro one-vs-rest AUC of 0.959 ± 0.002. Its gain over the members is significant in 4 of 12 comparisons after Bonferroni correction, and never against the strongest member, DenseNet121. When the outer 10% of each image is masked out, accuracy drops by 24.4 points, and ensemble Grad-CAM places 29% of its activation in that frame. A validation-selected search over 126 configurations with EfficientNetV2-S, ConvNeXt-Tiny and flip test-time augmentation does not surpass the four-model ensemble.</p>
-            </details>
-            <div class="tags"><span>Deep Learning</span><span>Computer Vision</span><span>Medical Imaging</span><span>Ensemble Learning</span><span>Grad-CAM</span></div>
+            <div class="tags"><span>Deep Learning</span><span>Medical Imaging</span><span>Ensemble Learning</span><span>Grad-CAM</span></div>
+          </article>
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-draft">Draft complete · under revision</span>
+              <span class="kind">Paper · Computer Vision</span>
+            </div>
+            <h3>Robust Object Detection for Simulated Driving Scenes</h3>
+            <p class="summary">Tests small YOLO models on images from a driving simulator, including blurred, noisy and foggy images. Training on corrupted images helps a lot inside the simulator, but the models still do poorly on real bad-weather photos. I am now revising the paper after feedback.</p>
+            <div class="tags"><span>Object Detection</span><span>YOLO</span><span>Robustness</span><span>Autonomous Driving</span></div>
+          </article>
+
+          <article class="card research">
+            <div class="status-row">
+              <span class="badge badge-early">Early stage · literature review done</span>
+              <span class="kind">Idea · Computer Vision</span>
+            </div>
+            <h3>Telling Foot-and-Mouth Disease from Lumpy Skin Disease in Cattle Photos</h3>
+            <p class="summary">Uses a public dataset of 1,683 cattle images from farms in Cumilla. The plan is to build a first benchmark on this data and check if models learn the disease or just differences in image quality. No experiments have been run yet.</p>
+            <div class="tags"><span>Veterinary</span><span>Deep Learning</span><span>Shortcut Learning</span></div>
           </article>
 
           <article class="card research">
@@ -151,7 +211,7 @@
               <span class="kind">Idea · Computer Vision</span>
             </div>
             <h3>Balanced but Leaky? Checking Data Leakage in Plant Disease Image Datasets</h3>
-            <p class="summary">Started from my Python course project on the Kaggle New Plant Diseases dataset. I reviewed 30 papers from 2021 to 2026. The plan is to check whether augmented copies of the same leaf (rotated or flipped) appear in both the training and validation sets, which can make results look better than they are.</p>
+            <p class="summary">Grew out of my Python course project on the Kaggle New Plant Diseases dataset. I reviewed 30 papers from 2021 to 2026. The plan is to check whether augmented copies of the same leaf (rotated or flipped) appear in both the training and validation sets, which can make results look better than they are.</p>
             <div class="tags"><span>Computer Vision</span><span>Agriculture</span><span>Data Leakage</span><span>Dataset Audit</span></div>
           </article>
 
@@ -173,6 +233,11 @@
             <h3>আসল না ভুয়া? (Real or Fake?)</h3>
             <p>An offline Android game where friends guess whether a Bangla news headline is real or fake, to practise spotting rumours. It also has a small on-device checker trained on Bangla fake news data. It grew out of my fake news research. Built with help from AI coding tools.</p>
             <div class="tags"><span>Android</span><span>Kotlin</span><span>Bangla NLP</span><span>Offline</span></div>
+          </article>
+          <article class="card">
+            <h3>Plant Disease Dataset Manager</h3>
+            <p>A group project of five for my Python course. It manages and explores a plant leaf dataset with 38 classes, and tries simple models on small raw images. KNN reached 37% accuracy, so it is a learning baseline and not a working disease detector.</p>
+            <div class="tags"><span>Python</span><span>NumPy</span><span>Scikit-learn</span><span>KNN</span><span>K-means</span><span>Group Project</span></div>
           </article>
           <article class="card">
             <h3>chest-xray-classification</h3>
@@ -211,6 +276,10 @@
           <ul class="chips">
             <li><a href="https://www.kaggle.com/learn/certification/jahidulbro/intro-to-machine-learning" target="_blank" rel="noopener">Kaggle: Intro to Machine Learning ↗</a></li>
           </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Currently learning</h3>
+          <ul class="chips"><li>Machine Learning Specialization, Coursera (Andrew Ng) · in progress</li></ul>
         </div>
       </div>
     </section>
