@@ -115,8 +115,8 @@
               <span class="kind">Conference · Computer Vision</span>
             </div>
             <h3>Computer Vision-Based Decision Support for Urban Traffic Operations: A Lightweight Detection Approach for Dhaka's Roads</h3>
-            <p class="authors">Lead author: Md. Rashed Islam · <strong>Md Jahidul Islam</strong> is a co-author</p>
-            <p class="summary">Compares small YOLO models that find cars, rickshaws, buses, CNGs and people in Dhaka traffic images, by day and by night. The detections are used to count vehicles and estimate how busy the road is. The full paper is written and being prepared for submission.</p>
+            <p class="authors"><strong>Md Jahidul Islam</strong>, Md. Rashed Islam, Sifat Rahman Ahona</p>
+            <p class="summary">Compares small YOLO models that find cars, rickshaws, buses, CNGs and people in Dhaka traffic images, by day and by night. The detections are used to count vehicles and estimate how busy the road is. The full paper is submitted, and the talk is scheduled for 26 December 2026 in Dhaka.</p>
             <ul class="facts">
               <li><strong>22,878</strong> road images, 9 classes</li>
               <li><strong>0.741</strong> mAP@0.5 (YOLOv8n, best of 3 models)</li>
@@ -142,10 +142,10 @@
 
           <article class="card research">
             <div class="status-row">
-              <span class="badge badge-draft">Abstract ready · not submitted yet</span>
-              <span class="kind">Abstract · Computer Vision</span>
+              <span class="badge badge-draft">Abstract submitted · ICALS 2027 · decision pending</span>
+              <span class="kind">Conference · Computer Vision</span>
             </div>
-            <h3>Random Image Splits Overstate Deep Learning Performance for Carp Disease Detection in a Bangladeshi Farm Dataset</h3>
+            <h3>Testing Deep Learning Models for Carp Disease Detection on Unseen Fish</h3>
             <p class="summary">When photos of the same fish are in both the training and test sets, a model can look much better than it is. I measured this on a public dataset of 2,137 carp photos by comparing random splits with splits that keep each fish on one side.</p>
             <ul class="facts">
               <li>EfficientNet-B0 macro F1: <strong>0.996</strong> falls to <strong>0.783</strong></li>
@@ -156,18 +156,18 @@
 
           <article class="card research">
             <div class="status-row">
-              <span class="badge badge-draft">First draft complete · choosing a venue</span>
+              <span class="badge badge-draft">Manuscript complete · choosing a venue</span>
               <span class="kind">Paper · Data Mining</span>
             </div>
-            <h3>Yesterday's Detector, Today's Rumours: Measuring and Repairing Temporal Drift in Bangla Fake News Detection</h3>
-            <p class="summary">Fake news detectors trained on older Bangla news lose a lot of accuracy on news from 2021 to 2026. I measure this drop for seven models and propose CGAST, a low-cost way to update a detector with few new labels.</p>
+            <h3>Bangla Fake News Detection: Why Old Models Fail on Recent News and How to Update Them</h3>
+            <p class="summary">Fake news detectors trained on older Bangla news lose a lot of accuracy on news from 2021 to 2025. I measure this drop for seven models and propose CGAST, a low-cost way to update a detector with few new labels.</p>
             <ul class="facts">
-              <li>Macro-F1 falls from <strong>0.945</strong> to <strong>0.684</strong> on new news</li>
-              <li>CGAST brings it back to <strong>0.875</strong> with 5% new labels</li>
+              <li>Macro-F1 falls from <strong>0.946</strong> to <strong>0.684</strong> on 2025 news (logistic regression)</li>
+              <li>CGAST raises it from <strong>0.682</strong> to <strong>0.880</strong> on held-out 2025 news with 5% new labels</li>
             </ul>
             <details>
               <summary>Read abstract</summary>
-              <p>Bangla fake news detectors are evaluated almost only on random splits, which hides how they perform on news published after training. We train seven detectors, from Naive Bayes to BanglaBERT, on pre-2021 news and test them on 2021–23, 2024, 2025–26 and a crisis set from the 2024 political transition, after masking outlets and dates and removing duplicates with conflicting labels. Every detector degrades: logistic regression falls from 0.945 to 0.684 Macro-F1, and BanglaBERT, the best model on old data, loses as much (−0.264). Its ranking quality (AUC) also falls, and its results become unstable across seeds. To repair detectors cheaply, we propose CGAST, which combines uncertainty-based queries, confident pseudo-labels and replay of old data scaled to the number of new labels. With labels for 5% of a new period, CGAST raises 2025–26 Macro-F1 from 0.676 to 0.875, closing 72–83% of the gap to full relabelling, and beats active learning in all settings with a linear backbone; with BanglaBERT the two are tied. Old data helps only while new labels are scarce. Drift analysis traces errors to new actors, outdated topic associations and a fact-check writing style. Masking this style shows that about a third of the drop is a style effect and the rest genuine drift.</p>
+              <p>Bangla fake news detectors are almost always evaluated on random splits, which hides how they perform on news published after training. We trained seven detectors, from Naive Bayes to BanglaBERT, on a mostly pre-2021 dataset and tested them on news from 2021–23, 2024 and 2025. Every detector degrades. The Macro-F1 of logistic regression drops from 0.946 to 0.684, and that of BanglaBERT from 0.967 to 0.735. Since the old and new articles come from different datasets, we separate the two causes with size-matched transfer experiments. Within a single dataset, a gap of two to four years is worth about 0.07 Macro-F1; changing the dataset costs a further 0.13. About 40% of the total drop is explained by the writing style of fact-check reports. We then propose CGAST, a cheap way to repair a detector. It combines uncertainty-based queries, confident pseudo-labels and replay of old data, with the replay scaled to the number of new labels. With logistic regression, labelling 5% of the 2025 adaptation pool (40 articles) raises Macro-F1 on held-out 2025 news from 0.682 to 0.880. With a linear backbone, CGAST has a higher mean than three baselines in all nine settings, and every gain on the two untouched test periods is significant after adjustment for multiple testing. It also beats simply moving the decision threshold (0.788). The gains shrink when we control for style and length, and with a BanglaBERT backbone CGAST and plain active learning are tied. When the fakes at test time come from a source that the labelled pool does not contain, the update helps for a new fact-checker but harms for a new satire site, so much of the recovery is specific to known sources.</p>
             </details>
             <div class="tags"><span>NLP</span><span>Bangla</span><span>Fake News</span><span>Temporal Drift</span><span>Active Learning</span><span>BanglaBERT</span></div>
           </article>
@@ -197,11 +197,11 @@
 
           <article class="card research">
             <div class="status-row">
-              <span class="badge badge-early">Early stage · literature review done</span>
-              <span class="kind">Idea · Computer Vision</span>
+              <span class="badge badge-early">In progress · first experiments done</span>
+              <span class="kind">Paper · Computer Vision</span>
             </div>
             <h3>Telling Foot-and-Mouth Disease from Lumpy Skin Disease in Cattle Photos</h3>
-            <p class="summary">Uses a public dataset of 1,683 cattle images from farms in Cumilla. The plan is to build a first benchmark on this data and check if models learn the disease or just differences in image quality. No experiments have been run yet.</p>
+            <p class="summary">Uses a public dataset of 1,683 cattle images from farms in Cumilla. I am checking if models learn the disease or just differences between the photos. The first tests are done, and training a full model is next.</p>
             <div class="tags"><span>Veterinary</span><span>Deep Learning</span><span>Shortcut Learning</span></div>
           </article>
 
@@ -246,10 +246,9 @@
             <a class="card-link" href="https://github.com/javersifaz05-rgb/chest-xray-classification" target="_blank" rel="noopener">View on GitHub →</a>
           </article>
           <article class="card">
-            <h3>WebTech_Summer25-26_Group_5</h3>
+            <h3>Lost and Found Web App</h3>
             <p>A university group project: a lost and found web app where users can register, log in, report items and claim them. Built with PHP using an MVC structure.</p>
             <div class="tags"><span>PHP</span><span>JavaScript</span><span>CSS</span><span>Group Project</span></div>
-            <a class="card-link" href="https://github.com/javersifaz05-rgb/WebTech_Summer25-26_Group_5" target="_blank" rel="noopener">View on GitHub →</a>
           </article>
         </div>
       </div>
